@@ -2,9 +2,23 @@
 
 AI Career Match is an AI-assisted web application for job seekers. It connects resume analysis, current job discovery, qualification matching, application preparation, recruiter email, interview practice, and career coaching in a single workflow. Resume evidence, preferences, selected postings, and application context carry forward between pages so that the recommendations stay relevant to the job.
 
-[Open the public web app](https://victordamdanh.github.io/Ai-Career-Coach/) · [Browse the web app source](https://github.com/victordamdanh/Ai-Career-Coach/tree/career-match-web-demo/career-match-web) · [Developer documentation](https://github.com/victordamdanh/Ai-Career-Coach/blob/career-match-web-demo/career-match-web/README.md)
+**[Open the live web app](https://victordamdanh.github.io/Ai-Career-Coach/)** · [Run locally](#run-locally) · [Browse the source](career-match-web/) · [Developer documentation](career-match-web/README.md)
 
-## Choose your workflow
+The full web app is on `main` under [`career-match-web/`](career-match-web/).
+
+## Run locally
+
+Use Node.js **22.13 or later**.
+
+```bash
+git clone https://github.com/victordamdanh/Ai-Career-Coach.git
+cd Ai-Career-Coach/career-match-web
+npm start
+```
+
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Set `GEMINI_API_KEY` in the server environment if you want Gemini for Career Chat. `npm test` runs the automated checks. The [developer documentation](career-match-web/README.md) covers the source layout, deployment builds, and reference cases.
+
+## Use the app
 
 Upload your own resume to start. The first page has two options.
 
@@ -48,7 +62,7 @@ The match percentage is the earned points divided by the available points, round
 
 ## Applications and recruiter email
 
-Application Draft uses the selected posting and actual resume. It opens an editable draft immediately, using checked match excerpts when available; otherwise it uses real resume details and labels the alignment as unverified. Even if scoring or the optional language model is unavailable, the draft remains editable. Edits are kept for the same posting and resume during the tab session, and are not overwritten by rerunning Job Match or by late model output. Review the extracted name, email, phone, draft and original resume for accuracy before applying. For a supported Greenhouse opening, the optional [form helper](https://github.com/victordamdanh/Ai-Career-Coach/tree/career-match-web-demo/career-match-web/extension) fills supported fields from an explicitly pasted packet. Review those fields, attach your resume, and submit on the employer's site. Choose **Mark as submitted** to track that application.
+Application Draft uses the selected posting and actual resume. It opens an editable draft immediately, using checked match excerpts when available; otherwise it uses real resume details and labels the alignment as unverified. Even if scoring or the optional language model is unavailable, the draft remains editable. Edits are kept for the same posting and resume during the tab session, and are not overwritten by rerunning Job Match or by late model output. Review the extracted name, email, phone, draft and original resume for accuracy before applying. For a supported Greenhouse opening, the optional [form helper](career-match-web/extension) fills supported fields from an explicitly pasted packet. Review those fields, attach your resume, and submit on the employer's site. Choose **Mark as submitted** to track that application.
 
 If a job accepts applications by email, expand **Send to a recruiter with Gmail**, enter the verified recruiter address, review the note and resume attachment, and authorize the send. The application is tracked after a confirmed send. The app does not invent recruiter addresses, bypass employer forms, or submit applications without the user's review and authorization.
 
@@ -87,23 +101,6 @@ Use current desktop Chrome or Edge with WebGPU for on-device AI. The first use d
 
 Resume files are parsed in your browser. If Gemini is enabled on a backend, Google processes chat requests and any resume or posting excerpts you choose to include. Keep model keys in the server environment. Never put a secret key in the frontend. Gmail requests use the permission you grant for that operation.
 
-## Run locally
-
-Use Node.js **22.13 or later**.
-
-```bash
-git clone --branch career-match-web-demo https://github.com/victordamdanh/Ai-Career-Coach.git
-cd Ai-Career-Coach/career-match-web
-npm start
-```
-
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Set `GEMINI_API_KEY` in the server environment if you want Gemini for Career Chat. `npm test` runs the automated checks. The [developer documentation](https://github.com/victordamdanh/Ai-Career-Coach/blob/career-match-web-demo/career-match-web/README.md) covers the source layout, deployment builds, and reference cases.
-
-## Earlier Streamlit edition
-
-The original Python and Streamlit coach is available in [`app.py`](https://github.com/victordamdanh/Ai-Career-Coach/blob/main/app.py). It has its own [hosted app](https://ai-career-coach-8jnrwtqi7drqqdrgai2f2d.streamlit.app/) and uses `requirements.txt` and `GEMINI_API_KEY` when run locally.
-
-
 ## Saved profile, resume and interview history
 
 Select **My saved records** in the header at any time. In the public app, create an email/password account or sign in to the separate [AI Career Match Supabase project](https://supabase.com/dashboard/project/vzvzvprrnisijflaynve). Confirm your email if required. Confirmation links return to the public app; sign in with the email and password afterwards. If the old link has expired or has already been used, sign in first or select **Resend confirmation email**. The default Supabase email service may restrict confirmation delivery; contact the project owner for a confirmed demo account if needed.
@@ -111,5 +108,8 @@ Select **My saved records** in the header at any time. In the public app, create
 - Give an uploaded resume a name and save its extracted text. Load saved text into the workflow or delete individual versions. Re-upload the original PDF/DOCX for application attachments.
 - After a spoken interview ends, choose **Name and save interview**. Name the record to preserve the role, company, level, linked resume name, original job link, score, recommendations, and transcript. Discard it if you do not want to keep it.
 - Sign in again after reloading or on another device to access saved records. Each user's rows are protected by Supabase row-level security. No interview video or audio is retained. Only explicitly saved records are stored in Supabase.
-- [Developer setup and schema](https://github.com/victordamdanh/Ai-Career-Coach/blob/career-match-web-demo/career-match-web/README.md#saved-resume-and-interview-history) · [Separate Python backend](https://github.com/victordamdanh/Ai-Career-Coach/tree/career-match-web-demo/career-match-web/python-backend) · [PostgreSQL schema](https://github.com/victordamdanh/Ai-Career-Coach/blob/career-match-web-demo/career-match-web/supabase/schema.sql).
+- [Developer setup and schema](career-match-web/README.md#saved-resume-and-interview-history) · [Separate Python backend](career-match-web/python-backend) · [PostgreSQL schema](career-match-web/supabase/schema.sql).
 
+## Earlier Streamlit edition
+
+The original Streamlit prototype is in [`app.py`](app.py). Project dependencies are in [`requirements.txt`](requirements.txt). [Open the Streamlit prototype](https://ai-career-coach-8jnrwtqi7drqqdrgai2f2d.streamlit.app/).
