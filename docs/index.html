@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Upload your resume, compare it with open roles, and prepare for applications and interviews.">
+<title>AI Career Match</title>
+<link rel="stylesheet" href="./styles.css?v=32964b1965fb">
+<script type="module" src="./app.mjs?v=32964b1965fb"></script>
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <a class="brand" href="#upload"><span aria-hidden="true">✦</span> AI Career Match</a>
+    <div class="header-links"><a class="header-link" href="#features">How it works</a><a class="header-link" href="#profile">My saved records</a></div>
+  </div>
+</header>
+<main class="shell">
+  <nav id="page-nav" class="steps" aria-label="Features" hidden>
+    <a href="#upload">Resume</a><a href="#preferences">Preferences</a><a href="#review">Resume review</a><a href="#jobs">Find jobs</a><a href="#match">Job match</a><a href="#application">Application</a><a href="#inbox">Inbox</a><a href="#interview">Interview</a><a href="#chat">Career Chat</a><a href="#profile">Profile</a>
+  </nav>
+  <aside id="interview-notice" class="panel interview-notice" role="status" hidden></aside>
+  <section id="automatic-run" class="panel automatic-run" aria-labelledby="automatic-run-title" hidden>
+    <h2 id="automatic-run-title">AI workflow</h2>
+    <p id="automatic-run-status" role="status"></p>
+    <button id="stop-automatic" type="button" class="secondary" hidden>Stop AI workflow</button>
+  </section>
+
+  <section data-page="upload" aria-labelledby="upload-title">
+    <div class="intro">
+      <p class="eyebrow">A workspace for your job search</p>
+      <h1 id="upload-title" tabindex="-1">Start with your resume.</h1>
+      <p>See where your experience fits, find real job openings, and prepare for the next step.</p>
+    </div>
+    <section class="panel upload-panel" aria-labelledby="resume-file-title">
+      <div class="heading">
+        <h2 id="resume-file-title">Upload your resume</h2>
+        <p>Use a text-readable PDF, Word DOCX, or TXT file up to 5 MB.</p>
+      </div>
+      <div class="section">
+        <label class="file-zone" for="file">
+          <span>Resume file</span>
+          <input id="file" type="file" accept=".pdf,.docx,.txt">
+        </label>
+        <details id="extraction" hidden><summary>Review or edit extracted text</summary><textarea id="extracted" rows="6" maxlength="14000" aria-label="Extracted resume text"></textarea></details>
+        <p id="upload-status" class="hint" role="status"></p>
+        <div class="flow-actions"><a class="button" href="#preferences">Set preferences myself</a><button type="button" id="start-ai" disabled>Start with AI</button></div>
+        <p class="hint">Upload a resume, choose four quick filters, and Start with AI will set your preferences, review your resume, search live openings, and prepare drafts.</p>
+        <p id="edition-note" class="hint">Public classroom demo. Resume extraction runs in your browser. Named resume versions, interview records and saved jobs are stored in your private Supabase account when you save them.</p>
+      </div>
+    </section>
+    <section id="features" class="features" aria-labelledby="features-title">
+      <h2 id="features-title" tabindex="-1">How it works</h2>
+      <p>Start with your resume and use Continue to move through each step.</p>
+      <ul class="feature-grid">
+        <li><strong>Set job preferences</strong><span>Choose a job title, location, experience level, and target salary.</span></li>
+        <li><strong>Review your resume</strong><span>Get a score out of 100 and see what to improve.</span></li>
+        <li><strong>Find open jobs</strong><span>Browse current company listings and open the official postings.</span></li>
+        <li><strong>Check job fit</strong><span>Compare qualifications against evidence in your resume.</span></li>
+        <li><strong>Prepare an application</strong><span>Draft a cover note and review it before applying.</span></li>
+        <li><strong>Check a recruiter reply</strong><span>Spot possible interview invitations in a message.</span></li>
+        <li><strong>Practice an interview</strong><span>Speak with a virtual interviewer on camera and receive automatic feedback.</span></li>
+        <li><strong>Ask Career Chat</strong><span>Get help with resume bullets, applications, and interview prep.</span></li>
+      </ul>
+    </section>
+  </section>
+
+  <dialog id="ai-setup" class="ai-setup" aria-labelledby="ai-setup-title">
+    <form id="ai-setup-form">
+      <div class="ai-setup-heading"><h2 id="ai-setup-title">Set your AI search filters</h2><p class="hint">Four choices help find roles that fit your resume and goals.</p></div>
+      <div class="ai-setup-fields">
+        <label for="ai-work">Work arrangement</label>
+        <select id="ai-work" required><option value="" selected disabled>Choose how you want to work</option><option>Remote</option><option>Hybrid</option><option>In-person</option></select>
+        <label for="ai-relocation">Location preference</label>
+        <select id="ai-relocation" required><option value="" selected disabled>Choose whether you can relocate</option><option value="relocate">Willing to relocate (any location)</option><option value="stay">Stay in my current state</option></select>
+        <div id="ai-state-field" hidden><label for="ai-state">Current state</label><input id="ai-state" list="ai-state-choices" placeholder="Type or select your state" maxlength="60" autocomplete="off"><datalist id="ai-state-choices"></datalist></div>
+        <label for="ai-department">Department or field</label>
+        <select id="ai-department" required><option value="" selected disabled>Choose your field</option></select>
+        <label for="ai-years">Years of relevant experience</label>
+        <select id="ai-years" required><option value="" selected disabled>Choose your experience</option><option value="0">No professional experience</option><option value="0.5">Less than 1 year</option><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="7">7 years</option><option value="8">8 years</option><option value="9">9 years</option><option value="10">10+ years</option></select>
+        <p class="hint">AI will suggest a job title, level, role focus and editable salary target. It won't widen your selected work or location filters automatically.</p>
+      </div>
+      <div class="ai-setup-actions"><button id="cancel-ai-setup" type="button" class="secondary">Cancel</button><button type="submit">Start AI workflow</button></div>
+    </form>
+  </dialog>
+
+  <section data-page="preferences" hidden aria-labelledby="preferences-title">
+    <div class="page-heading"><h1 id="preferences-title" tabindex="-1">Job preferences</h1><p>Tell us what role you’re looking for or add a description for a specific opening.</p></div>
+    <div class="flow-actions"><a class="button" href="#review">Continue to Resume Review</a></div>
+    <div class="panel"><div class="section preferences-fields">
+      <p class="hint full-width">Choose a suggestion or type your own value.</p>
+      <p class="hint full-width" id="guided-preferences" role="status" hidden></p>
+      <div class="buttons full-width"><button id="continue-automatic" type="button" hidden>Run AI workflow</button><button id="edit-ai-setup" type="button" class="secondary" hidden>Edit AI filters</button></div>
+      <div><label for="role">Job title</label><div class="preference-picker"><input id="role" maxlength="90" placeholder="e.g. Data Analyst" autocomplete="off"></div></div>
+      <div><label for="place">Location</label><div class="preference-picker"><input id="place" maxlength="90" placeholder="e.g. Phoenix, AZ or Remote" autocomplete="off"></div></div>
+      <div><label for="work">Work arrangement</label><select id="work"><option value="">Any arrangement</option><option>Remote</option><option>Hybrid</option><option>In-person</option></select></div>
+      <div><label for="level">Level or employment type</label><div class="preference-picker"><input id="level" maxlength="80" placeholder="e.g. Entry level or Full-time" autocomplete="off"></div></div>
+      <div><label for="pay">Target salary range (USD)</label><div class="preference-picker"><input id="pay" maxlength="80" placeholder="e.g. $80,000–$110,000" autocomplete="off"></div></div>
+      <label class="full-width">Target job description<textarea id="target-description" maxlength="3000" placeholder="Optional qualifications to compare"></textarea></label>
+      <p class="hint full-width">The AI salary target is a suggested planning range, not measured market pay. Openings without published salary information can still appear. The generated role focus is not a real employer posting.</p>
+      <details class="full-width"><summary>Suggestion sources</summary><p class="hint">Reported job titles come from the U.S. Department of Labor’s <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener noreferrer">O*NET 31.0 Database</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, with titles trimmed, deduplicated, and supplemented. U.S. place names come from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html" target="_blank" rel="noopener noreferrer">2025 Census Gazetteer</a>.</p></details>
+    </div></div>
+  </section>
+
+  <section data-page="review" hidden aria-labelledby="review-title">
+    <div class="page-heading"><h1 id="review-title" tabindex="-1">Resume review</h1><p>Get feedback on organization, clarity, impact, relevance, and skills. Each category is worth 20 points.</p></div>
+    <div class="flow-actions"><a class="button" href="#jobs">Continue to Find Jobs</a></div>
+    <div class="panel"><div class="section">
+      <p id="review-resume-note" class="hint"></p>
+      <div class="buttons"><button id="analyze-resume" type="button">Score my resume</button><button id="review-ai" class="secondary" type="button">Get AI feedback</button><a class="button secondary" href="#upload">Edit or upload resume</a></div>
+      <p id="review-status" class="hint" role="status"></p><div id="resume-analysis"></div><div id="review-ai-result"></div>
+    </div></div>
+  </section>
+
+  <section data-page="jobs" hidden aria-labelledby="search-title">
+    <div class="page-heading"><h1 id="search-title" tabindex="-1">Find jobs</h1><p>Browse live openings in your selected location. Choose a posting to review your fit in Job Match.</p></div>
+    <div class="flow-actions"><a class="button" href="#match">Continue to Job Match</a></div>
+    <div class="panel"><div class="section">
+      <div class="buttons"><button id="find-resume-jobs" type="button">Refresh live jobs</button><button id="ai-job-search" type="button" class="secondary">Search with AI</button><a class="button secondary" href="#preferences">Edit job preferences</a></div>
+      <p class="hint">Search company career boards and <a href="https://jobicy.com/" target="_blank" rel="noopener noreferrer">Jobicy</a> for roles related to your preferences and resume skills.</p>
+      <p id="ai-job-search-status" class="hint" role="status"></p>
+      <p id="matched-jobs-status" class="hint" role="status"></p>
+      <section id="guided-shortlist" class="guided-shortlist" aria-labelledby="guided-shortlist-title" hidden>
+        <h2 id="guided-shortlist-title">Application shortlist</h2>
+        <p class="hint">Review the jobs prepared by the AI workflow, or select other openings below to prepare more drafts.</p>
+        <div class="buttons"><button id="prepare-applications" type="button" disabled>Prepare selected applications</button><span id="guided-selection" class="hint"></span></div>
+        <p id="guided-status" class="hint" role="status"></p>
+        <ol id="guided-applications"></ol>
+      </section>
+      <div id="matched-companies"></div>
+      <details><summary>Search one company</summary>
+      <form id="search">
+        <label for="company">Company</label><select id="company"><option value="cloudflare">Cloudflare</option><option value="figma">Figma</option><option value="databricks">Databricks</option></select>
+        <label for="query">Keyword or location</label><div class="search-row"><input id="query" maxlength="100" placeholder="e.g. data, software, remote"><button>Search jobs</button></div>
+      </form>
+      </details>
+      <p id="search-status" class="hint" role="status"></p><div id="listings"></div>
+    </div></div>
+  </section>
+
+  <section data-page="match" hidden aria-labelledby="match-title">
+    <div class="page-heading"><h1 id="match-title" tabindex="-1">Job match</h1><p>Compare your resume with a posting and see which qualifications you can demonstrate.</p></div>
+    <div class="flow-actions"><a class="button" href="#application">Continue to Application Draft</a></div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="compare-title">
+        <div class="heading"><h2 id="compare-title">Compare documents</h2><p>Use a live listing, a sample, or your own text.</p></div>
+        <form class="section" id="compare">
+          <p id="source" class="posting-source" hidden></p>
+          <label for="samples">Sample posting</label><select id="samples" disabled></select>
+          <label for="resume">Resume</label><textarea id="resume" readonly maxlength="14000" placeholder="Upload your resume to fill this field."></textarea>
+          <label for="job">Job description</label><textarea id="job" required maxlength="3000" placeholder="Paste the qualifications you want to compare."></textarea>
+          <div class="buttons"><button id="quick-match" type="submit">Quick match</button><button id="live" type="submit" class="secondary">Run live AI</button><a href="#upload" class="button secondary">Upload or edit resume</a></div>
+          <p class="hint">Quick match checks the wording in your resume and the posting. Run live AI for a model-assisted comparison on a WebGPU-enabled browser.</p>
+          <p id="status" role="status" class="hint"></p>
+        </form>
+      </section>
+      <section class="panel report" aria-labelledby="report-title" aria-busy="false">
+        <div class="heading report-head"><div><h2 id="report-title">Match report</h2><p id="mode">Qualification alignment</p></div><div id="score" class="score" aria-label="Match score">—</div></div>
+        <div class="section" id="result"><p class="empty">Your score, supporting evidence, and five next steps will appear here.</p></div>
+      </section>
+    </div>
+    <details class="method"><summary>How job-fit scoring works</summary>
+      <p>Required qualifications count twice as much as preferred qualifications. A match earns full credit, partial evidence earns half credit, and a gap earns zero.</p>
+      <p>The score estimates qualification alignment. Check eligibility and application requirements in the official posting.</p>
+    </details>
+  </section>
+
+  <section data-page="application" hidden aria-labelledby="draft-title">
+    <div class="page-heading"><h1 id="draft-title" tabindex="-1">Application draft</h1><p>Use verified resume evidence to prepare a cover note for a specific job.</p></div>
+    <div class="flow-actions"><a class="button" href="#inbox">Continue to Interview Inbox</a></div>
+    <div id="application-empty" class="panel"><div class="section"><p>Select a job listing or complete a Job Match report to start a draft.</p><div class="buttons stage-actions"><a class="button" href="#jobs">Find a job</a></div></div></div>
+    <div id="automatic-draft-note" class="panel automatic-run" hidden>
+      <p id="automatic-draft-summary" role="status"></p>
+      <div class="buttons"><a class="button secondary" href="#jobs">View all prepared drafts</a><a class="button secondary" href="#match">View match report</a></div>
+    </div>
+    <div class="panel" id="application" hidden>
+      <div class="heading"><h2 id="draft-caption"></h2></div>
+      <div class="section">
+        <p id="draft-instructions" class="hint">You can prepare a draft from your resume now. <a href="#match">Run Job Match</a> to verify how your experience aligns with this role.</p>
+        <div class="account-fields">
+          <label>Name<input id="draft-name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
+          <label>Email<input id="draft-email" type="email" autocomplete="email" maxlength="254" placeholder="Your email"></label>
+          <label>Phone<input id="draft-phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your phone"></label>
+        </div>
+        <p class="hint">Review the contact details extracted from your resume before copying or sending the application.</p>
+        <label for="draft">Review and edit your draft</label>
+        <textarea id="draft" rows="10" placeholder="Choose a job and upload your resume to prepare a draft."></textarea>
+        <div class="buttons"><button id="draft-button" type="button" disabled>Prepare draft</button><button id="copy" type="button" class="secondary">Copy draft</button><button id="packet" type="button" class="secondary">Copy form helper packet</button><a id="employer" class="button secondary" target="_blank" rel="noopener noreferrer">Open employer application</a></div>
+        <p class="hint">Paste the reviewed draft into the employer’s form, or use the optional Chrome form helper on a supported Greenhouse-hosted form. Attach your resume and complete the remaining questions there.</p>
+        <div class="buttons"><button id="mark-application-submitted" type="button" class="secondary">Mark as submitted</button></div>
+        <details id="recruiter-email-details">
+          <summary>Send to a recruiter with Gmail</summary>
+          <p class="hint">Use this when the posting accepts email applications. Enter the address from the posting and review the draft above. Your uploaded resume will be attached.</p>
+          <form id="application-email">
+            <label for="recruiter-email">Recruiter email</label><input id="recruiter-email" type="email" required maxlength="254">
+            <label for="application-gmail-client">Google OAuth web client ID</label><input id="application-gmail-client" maxlength="180" placeholder="Uses the Inbox client ID when blank">
+            <div class="buttons"><button id="send-recruiter-email">Send reviewed application</button></div>
+          </form>
+        </details>
+        <p class="hint" id="draft-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="inbox" hidden aria-labelledby="inbox-title">
+    <div class="page-heading"><h1 id="inbox-title" tabindex="-1">Interview inbox</h1><p>Check a recruiter reply for a possible interview invitation.</p></div>
+    <div class="flow-actions"><a class="button" href="#interview">Continue to Interview Practice</a></div>
+    <p id="automatic-inbox-note" class="hint" role="status" hidden></p>
+    <div class="panel"><div class="section">
+      <label for="recruiter-message">Recruiter email or sample message</label><textarea id="recruiter-message" maxlength="5000" placeholder="Paste a message to check for an interview invitation."></textarea>
+      <div class="buttons"><button id="check-message" type="button">Check for interview invitation</button><button id="load-message" class="secondary" type="button">Load sample email</button></div>
+      <p id="mail-status" class="hint" role="status"></p>
+      <details><summary>Connect Gmail for inbox checks</summary>
+        <form id="gmail"><label for="gmail-client">Google OAuth web client ID</label><input id="gmail-client" maxlength="180" placeholder="OAuth client ID for this site">
+          <label class="check-label"><input id="organize-inbox" type="checkbox"> Label conversations for submitted applications (requires Gmail edit access)</label>
+          <label class="check-label"><input id="automatic-inbox" type="checkbox"> Check for replies every two minutes while this tab is open</label>
+          <div class="buttons"><button>Connect Gmail</button><button id="scan-inbox" type="button" class="secondary" disabled>Check recent messages</button><button id="disconnect-inbox" type="button" class="secondary">Disconnect</button></div></form>
+        <p class="hint">Requires a configured Google OAuth app. The connection stays in this tab. The app checks previews on connection and on demand. Automatic checks can be enabled above. Track a role by marking it submitted or sending an application email.</p>
+        <p id="gmail-status" class="hint" role="status"></p><ul id="inbox-matches"></ul>
+      </details>
+    </div></div>
+  </section>
+
+  <section data-page="interview" hidden aria-labelledby="interview-title">
+    <div class="page-heading"><h1 id="interview-title" tabindex="-1">Interview practice</h1><p>Practice a face-to-face interview with Maya. Your spoken answers are analyzed when the interview ends.</p></div>
+    <div class="flow-actions"><a class="button" href="#chat">Continue to Career Chat</a></div>
+    <div class="panel"><div class="section">
+      <div class="buttons"><button id="make-question" type="button">Start interview</button></div>
+      <p class="hint">Join a voice interview with your camera preview. Allow microphone and camera access when prompted. Answer up to three questions, pause whenever you need, or end early to get feedback.</p>
+      <p id="practice-status" class="hint" role="status"></p>
+      <div id="feedback-result" aria-live="polite" tabindex="-1"></div>
+    </div></div>
+    <dialog id="interview-room" class="interview-room" aria-labelledby="interview-room-title">
+      <header class="room-heading">
+        <div><h2 id="interview-room-title">Interview room</h2><p id="room-position" class="room-position"></p><div class="room-source"><a id="room-job-link" target="_blank" rel="noopener noreferrer" hidden>View original job posting</a><span id="room-source-status" role="status"></span></div></div>
+        <span id="room-round">Question 1 of 3</span>
+      </header>
+      <div class="interview-stage">
+        <div id="interviewer-avatar" class="interviewer-avatar" data-stage="ready">
+          <div id="maya-motion" class="maya-motion" role="img" aria-label="Maya, the AI interviewer">
+            <img class="maya-room" src="./maya-room-cba388ece6.webp" alt="" decoding="async">
+            <div class="maya-body">
+              <img class="maya-part" src="./maya-body-5b836358ba.webp" alt="" decoding="async">
+            </div>
+            <div class="maya-head">
+              <img class="maya-part" src="./maya-head-cb0fa2c051.webp" alt="" decoding="async">
+              <div class="maya-sprite maya-eyes"></div>
+              <div class="maya-sprite maya-mouth"></div>
+              <div class="maya-sprite maya-mouth"></div>
+            </div>
+          </div>
+          <div class="interviewer-label"><strong>Maya · AI interviewer</strong><span id="interviewer-state" role="status">Ready</span></div>
+        </div>
+        <div class="interview-self-view">
+          <video id="camera" aria-label="Your local camera preview" muted autoplay playsinline hidden></video>
+          <span id="camera-placeholder">Camera off</span><span class="self-view-name">You</span>
+        </div>
+      </div>
+      <div class="interview-conversation">
+        <p id="question" aria-live="polite"></p>
+        <div class="voice-status">
+          <span id="voice-indicator" class="voice-indicator">Microphone off</span>
+          <span id="room-status" role="status"></span>
+        </div>
+        <p id="interview-transcript" class="interview-transcript"></p>
+      </div>
+      <div class="room-controls">
+        <button id="dictate" type="button" class="secondary" hidden>Enable microphone</button>
+        <button id="speak" type="button" class="secondary" disabled>Repeat question</button>
+        <button id="toggle-camera" type="button" class="secondary" disabled>Turn camera on</button>
+        <button id="submit-answer" type="button" class="secondary" hidden>Finish answer</button>
+        <button id="pause-interview" type="button" class="secondary" disabled>Pause</button>
+        <button id="end-interview" type="button" class="end-interview" disabled>End interview</button>
+      </div>
+    </dialog>
+  </section>
+  <section data-page="chat" hidden aria-labelledby="chat-title">
+    <div class="page-heading"><h1 id="chat-title" tabindex="-1">Career Chat</h1><p>Ask your career agent to review your resume, find live openings, or explain your job match.</p></div>
+    <div class="flow-actions"><a class="button" href="#profile">Continue to Saved Profile and Jobs</a></div>
+    <div class="panel">
+      <div class="section">
+        <div id="chat-history" class="chat-history" role="log" aria-label="Chat messages"></div>
+        <form id="chat-form">
+          <label for="chat-input">Your question</label><textarea id="chat-input" rows="3" maxlength="1000" required placeholder="Find data analyst internships or review my resume."></textarea>
+          <label class="check-label"><input id="chat-context" type="checkbox"> Include my resume and job details</label>
+          <p id="chat-privacy" class="hint">This public edition runs chat on your device. Live chat requires WebGPU and downloads a model on first use.</p>
+          <div class="buttons"><button id="chat-submit">Send question</button><button id="chat-clear" type="button" class="secondary">Clear chat</button></div>
+          <p id="chat-status" class="hint" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section data-page="profile" hidden aria-labelledby="account-title">
+    <div class="page-heading"><h1 id="account-title" tabindex="-1">Saved profile and jobs</h1><p id="profile-note">Keep named resume versions, interview feedback and saved jobs for later visits.</p></div>
+    <div class="flow-actions"><a class="button" href="#upload">Finish and return to Resume</a></div>
+    <div class="panel"><div class="section">
+      <a id="signin" href="/signin-with-chatgpt?return_to=%2F%23profile" target="_top" hidden>Sign in to save your data</a>
+      <form id="supabase-signin" hidden>
+        <h2>Sign in to your saved records</h2>
+        <p class="hint">Create an account or sign in. Saved records are private to your account.</p>
+        <div class="account-fields"><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Password<input name="password" type="password" autocomplete="current-password" required minlength="6"></label></div>
+        <div class="buttons"><button type="submit" value="signin">Sign in</button><button class="secondary" type="submit" value="signup">Create account</button><button class="secondary" type="submit" value="resend" formnovalidate>Resend confirmation email</button></div>
+        <p class="hint">Use the newest confirmation email once. If a link has expired or was already used, try signing in first or resend the confirmation email. For a classroom demo account, ask the project owner if you cannot receive the confirmation.</p>
+      </form>
+      <button id="supabase-signout" class="secondary" type="button" hidden>Sign out</button>
+      <form id="account-form" hidden>
+        <div class="account-fields"><label>Name<input id="full-name" autocomplete="name" maxlength="100"></label><label>Email<input id="email" type="email" autocomplete="email" maxlength="254"></label><label>Phone<input id="phone" type="tel" autocomplete="tel" maxlength="40"></label></div>
+        <div class="buttons"><button>Save profile and current resume</button><button id="load-resume" class="secondary" type="button" disabled>Load saved resume</button><button id="save-job" class="secondary" type="button" disabled>Save selected job</button><button id="delete-account" class="secondary" type="button">Delete my saved data</button></div>
+        <h3>Saved jobs</h3><ul id="saved-jobs"></ul>
+      </form>
+      <p id="account-status" class="hint" role="status"></p>
+    </div></div>
+    <div id="history-panel" hidden>
+      <section class="panel history-section"><div class="section">
+        <h2>Resume history</h2>
+        <p class="hint">Save the extracted resume text as a named version. To attach the original PDF or Word document to an application, upload the original file again.</p>
+        <div class="history-save"><label>Name this resume<input id="history-resume-name" maxlength="100" placeholder="e.g. Data analyst resume – November"></label><button id="save-resume-record" type="button" disabled>Save current resume</button></div>
+        <div id="resume-history" class="history-list"></div>
+      </div></section>
+      <section class="panel history-section"><div class="section">
+        <h2>Interview history</h2>
+        <p class="hint">Name completed practice interviews to keep their job context, scores, transcript and feedback. No video or audio recordings are saved.</p>
+        <h3 id="pending-note" hidden>Unsaved interviews</h3><div id="pending-interviews" class="history-list"></div>
+        <h3>Saved interviews</h3><div id="interview-history" class="history-list"></div>
+        <p id="history-status" class="hint" role="status"></p>
+      </div></section>
+    </div>
+  </section>
+</main>
+</body>
+</html>
+
